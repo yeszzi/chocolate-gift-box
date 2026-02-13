@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사랑의 초콜릿 선물하기</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* 선물 보내기 모드 */
+        .send-mode {
+            background: white;
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+        }
+
+        .send-mode h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.2s;
+            resize: none;
+            min-height: 120px;
+        }
+
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #fc8181;
+            box-shadow: 0 0 0 3px rgba(252, 129, 129, 0.1);
+        }
+
+        .image-upload {
+            border: 2px dashed #cbd5e0;
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f7fafc;
+        }
+
+        .image-upload:hover {
+            border-color: #fc8181;
+            background: #fff5f5;
+        }
+
+        .image-upload input[type="file"] {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .upload-text {
+            color: #718096;
+            font-size: 14px;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 32px;
+            transition: all 0.2s;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px rgba(245, 101, 101, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* 링크 생성 화면 */
+        .link-screen {
+            background: white;
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 64px;
+            margin-bottom: 24px;
+        }
+
+        .link-screen h2 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 12px;
+        }
+
+        .link-screen p {
+            color: #718096;
+            font-size: 15px;
+            margin-bottom: 32px;
+        }
+
+        .link-box {
+            background: #f7fafc;
+            border: 2px solid #e2e8f0;
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            word-break: break-all;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            color: #4a5568;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .copy-btn {
+            background: linear-gradient(135deg, #fc8181 0%, #f56565 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 16px rgba(245, 101, 101, 0.3);
+        }
+
+        .back-btn {
+            background: transparent;
+            color: #718096;
+            border: 2px solid #e2e8f0;
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+        }
+
+        .back-btn:hover {
+            border-color: #cbd5e0;
+            background: #f7fafc;
+        }
+
+        /* 선물 받기 모드 */
+        .receive-mode {
+            text-align: center;
+        }
+
+        .instruction {
+            color: #2d3748;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            background: white;
+            padding: 20px 32px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .chocolate-box {
+            width: 400px;
+            height: 300px;
+            margin: 0 auto;
+            position: relative;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .box-base {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #8B4513, #A0522D);
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .box-base::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            height: 85%;
+            border: 3px solid #FFD700;
+            border-radius: 16px;
+        }
+
+        .ribbon-horizontal {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(to bottom, #FFD700, #FFA500);
+            transform: translateY(-50%);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .ribbon-vertical {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 40px;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            transform: translateX(-50%);
+            box-shadow: 4px 0 12px rgba(0,0,0,0.2);
+        }
+
+        .box-lid {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 110%;
+            height: 120px;
+            background: linear-gradient(145deg, #A0522D, #8B4513);
+            border-radius: 20px 20px 8px 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 1s ease, top 1s ease;
+            transform-origin: bottom center;
+            z-index: 10;
+        }
+
+        .box-lid::after {
+            content: '';
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 3px;
+            background: #FFD700;
+        }
+
+        .bow {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+        }
+
+        .bow::before,
+        .bow::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            background: linear-gradient(145deg, #FFD700, #FFA500);
+            border-radius: 50% 50% 0 50%;
+        }
+
+        .bow::before {
+            left: 0;
+            transform: rotate(-45deg);
+        }
+
+        .bow::after {
+            right: 0;
+            transform: rotate(45deg) scaleX(-1);
+        }
+
+        .bow-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: #FFD700;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .chocolate-box.opened .box-lid {
+            transform: translateX(-50%) rotateX(-120deg);
+            top: -150px;
+        }
+
+        .box-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            height: 80%;
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.5s ease 0.8s;
+            overflow: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chocolate-box.opened .box-content {
+            opacity: 1;
+        }
+
+        .gift-image {
+            max-width: 100%;
+            max-height: 180px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .gift-message {
+            color: #2d3748;
+            font-size: 16px;
+            line-height: 1.7;
+            text-align: center;
+            white-space: pre-wrap;
+        }
+
+        .reset-btn {
+            margin-top: 32px;
+            background: white;
+            color: #fc8181;
+            border: 2px solid white;
+            padding: 14px 32px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .error {
+            background: white;
+            border-radius: 24px;
+            padding: 48px 40px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .error h2 {
+            color: #e53e3e;
+            margin-bottom: 16px;
+        }
+
+        .error p {
+            color: #718096;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .chocolate-box {
+                width: 300px;
+                height: 225px;
+            }
+
+            .send-mode, .link-screen {
+                padding: 32px 24px;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 선물 보내기 모드 -->
+        <div class="send-mode" id="sendMode" style="display: block;">
+            <h1>🎁 사랑의 초콜릿 선물하기</h1>
+            <p class="subtitle">특별한 사람에게 선물을 보내보세요</p>
+            
+            <div class="form-group">
+                <label for="message">메시지</label>
+                <textarea id="message" placeholder="전하고 싶은 마음을 적어주세요..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>사진 첨부 (선택)</label>
+                <div class="image-upload" onclick="document.getElementById('imageInput').click()">
+                    <input type="file" id="imageInput" accept="image/*">
+                    <div id="uploadContent">
+                        <div class="upload-icon">📸</div>
+                        <div class="upload-text">사진을 선택하거나 드래그하세요</div>
+                    </div>
+                    <img id="previewImage" class="preview-image" style="display: none;">
+                </div>
+            </div>
+
+            <button class="btn" id="createBtn" onclick="createGift()">선물 만들기</button>
+        </div>
+
+        <!-- 링크 생성 화면 -->
+        <div class="link-screen" id="linkScreen" style="display: none;">
+            <div class="success-icon">✨</div>
+            <h2>선물이 준비되었어요!</h2>
+            <p>아래 링크를 복사해서 보내주세요</p>
+            
+            <div class="link-box" id="giftLink"></div>
+            
+            <button class="copy-btn" onclick="copyLink()">링크 복사하기</button>
+            <button class="back-btn" onclick="goBack()">다시 만들기</button>
+        </div>
+
+        <!-- 선물 받기 모드 -->
+        <div class="receive-mode" id="receiveMode" style="display: none;">
+            <div class="instruction">🎁 상자를 눌러서 열어보세요</div>
+            <div class="chocolate-box" id="chocolateBox" onclick="openBox()">
+                <div class="box-lid">
+                    <div class="bow">
+                        <div class="bow-center"></div>
+                    </div>
+                </div>
+                <div class="box-base">
+                    <div class="ribbon-horizontal"></div>
+                    <div class="ribbon-vertical"></div>
+                    <div class="box-content" id="boxContent">
+                        <img id="giftImage" class="gift-image" style="display: none;">
+                        <div class="gift-message" id="giftMessage"></div>
+                    </div>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="resetGift()">새로운 선물 만들기</button>
+        </div>
+
+        <!-- 로딩 -->
+        <div class="loading" id="loading" style="display: none;">
+            <div>⏳ 로딩중...</div>
+        </div>
+
+        <!-- 에러 -->
+        <div class="error" id="error" style="display: none;">
+            <h2>😢 선물을 찾을 수 없어요</h2>
+            <p id="errorMessage">링크가 잘못되었거나 만료되었을 수 있어요.</p>
+            <button class="btn" onclick="resetGift()">새로운 선물 만들기</button>
+        </div>
+    </div>
+
+    <script>
+        let imageData = null;
+        let currentGiftLink = '';
+
+        // 이미지 업로드 처리
+        document.getElementById('imageInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // 파일 크기 체크 (5MB 이하)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('이미지 크기는 5MB 이하여야 합니다.');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imageData = e.target.result;
+                    document.getElementById('previewImage').src = imageData;
+                    document.getElementById('previewImage').style.display = 'block';
+                    document.getElementById('uploadContent').style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 선물 링크 생성
+        async function createGift() {
+            const message = document.getElementById('message').value;
+            
+            if (!message && !imageData) {
+                alert('메시지나 사진 중 하나는 꼭 추가해주세요!');
+                return;
+            }
+
+            // 버튼 비활성화
+            const btn = document.getElementById('createBtn');
+            btn.disabled = true;
+            btn.textContent = '선물 만드는 중...';
+
+            try {
+                // 서버에 선물 데이터 전송
+                const response = await fetch('/api/gifts', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        image: imageData
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('선물 생성 실패');
+                }
+
+                const data = await response.json();
+                currentGiftLink = data.url;
+
+                // 링크 화면으로 전환
+                document.getElementById('sendMode').style.display = 'none';
+                document.getElementById('linkScreen').style.display = 'block';
+                document.getElementById('giftLink').textContent = currentGiftLink;
+
+            } catch (error) {
+                console.error('Error:', error);
+                alert('선물 생성 중 오류가 발생했습니다. 다시 시도해주세요.');
+            } finally {
+                // 버튼 다시 활성화
+                btn.disabled = false;
+                btn.textContent = '선물 만들기';
+            }
+        }
+
+        // 링크 복사
+        function copyLink() {
+            navigator.clipboard.writeText(currentGiftLink).then(function() {
+                const btn = document.querySelector('.copy-btn');
+                const originalText = btn.textContent;
+                btn.textContent = '✓ 복사됨!';
+                btn.style.background = 'linear-gradient(135deg, #48bb78 0%, #38a169 100%)';
+                
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                    btn.style.background = 'linear-gradient(135deg, #fc8181 0%, #f56565 100%)';
+                }, 2000);
+            }).catch(function() {
+                alert('링크를 복사하지 못했습니다. 수동으로 복사해주세요.');
+            });
+        }
+
+        // 뒤로가기
+        function goBack() {
+            document.getElementById('linkScreen').style.display = 'none';
+            document.getElementById('sendMode').style.display = 'block';
+        }
+
+        // 상자 열기
+        function openBox() {
+            const box = document.getElementById('chocolateBox');
+            if (!box.classList.contains('opened')) {
+                box.classList.add('opened');
+                box.style.cursor = 'default';
+            }
+        }
+
+        // 리셋
+        function resetGift() {
+            // 폼 초기화
+            document.getElementById('message').value = '';
+            document.getElementById('imageInput').value = '';
+            document.getElementById('previewImage').style.display = 'none';
+            document.getElementById('uploadContent').style.display = 'block';
+            imageData = null;
+
+            // URL 파라미터 제거
+            window.history.pushState({}, '', '/');
+
+            // 상자 초기화
+            document.getElementById('chocolateBox').classList.remove('opened');
+            document.getElementById('chocolateBox').style.cursor = 'pointer';
+
+            // 모드 전환
+            document.getElementById('receiveMode').style.display = 'none';
+            document.getElementById('linkScreen').style.display = 'none';
+            document.getElementById('error').style.display = 'none';
+            document.getElementById('sendMode').style.display = 'block';
+        }
+
+        // 선물 로드
+        async function loadGift(giftId) {
+            document.getElementById('loading').style.display = 'block';
+            
+            try {
+                const response = await fetch(`/api/gifts/${giftId}`);
+                
+                if (!response.ok) {
+                    throw new Error('선물을 찾을 수 없습니다');
+                }
+
+                const data = await response.json();
+
+                // 선물 받기 모드로 전환
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('sendMode').style.display = 'none';
+                document.getElementById('receiveMode').style.display = 'block';
+
+                // 선물 내용 표시
+                if (data.message) {
+                    document.getElementById('giftMessage').textContent = data.message;
+                }
+                if (data.image) {
+                    document.getElementById('giftImage').src = data.image;
+                    document.getElementById('giftImage').style.display = 'block';
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('sendMode').style.display = 'none';
+                document.getElementById('error').style.display = 'block';
+            }
+        }
+
+        // 페이지 로드 시 URL 확인
+        window.onload = function() {
+            const path = window.location.pathname;
+            const giftId = path.substring(1); // '/' 제거
+
+            if (giftId && giftId.length > 0) {
+                // 선물 ID가 있으면 로드
+                loadGift(giftId);
+            } else {
+                // 메인 페이지
+                document.getElementById('sendMode').style.display = 'block';
+            }
+        };
+    </script>
+</body>
+</html>
